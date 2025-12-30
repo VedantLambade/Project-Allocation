@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="a_register.css">
+</head>
+<body>
+    <div class="registration-container">
+        <form class="registration-form" action="RegisterAdminServlet" method="post">
+            <div class="registration-header">
+                <div class="logo">
+                    <i class="fas fa-user-shield"></i> 
+                </div>
+                <h1>Admin Registration</h1>
+                <p>Create your administrator account</p>
+            </div>
+
+            <div class="form-group">
+                <label for="name"><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required>
+                <i class="fas fa-user input-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <label for="username"><i class="fas fa-at"></i> Username</label>
+                <input type="text" id="username" name="username" class="form-control" placeholder="Choose a username" required>
+                <i class="fas fa-at input-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <label for="password"><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required>
+                <i class="fas fa-lock input-icon"></i>
+                <button type="button" class="toggle-password" id="togglePassword">
+                    <i class="far fa-eye"></i>
+                </button>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword"><i class="fas fa-lock"></i> Confirm Password</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+                <i class="fas fa-lock input-icon"></i>
+                <div id="passwordMatchMessage" class="feedback"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="designation"><i class="fas fa-id-badge"></i> Designation</label>
+                <select id="designation" name="designation" class="form-control" required>
+                    <option value="" disabled selected>Select your designation</option>
+                    <option value="Super Admin">Super Admin</option>
+                    <option value="Department Admin">Department Admin</option>
+                    <option value="Faculty Admin">Faculty Admin</option>
+                    <option value="Student Admin">Student Admin</option>
+                    <option value="Support Admin">Support Admin</option>
+                </select>
+                <i class="fas fa-id-badge input-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <label for="department"><i class="fas fa-building"></i> Department</label>
+                <select id="department" name="department" class="form-control" required>
+                    <option value="" disabled selected>Select department</option>
+                    <option value="Computer Engineering">Computer Engineering</option>
+                    <option value="Electrical Engineering">Electrical Engineering</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="Electronics Engineering">Electronics Engineering</option>
+                </select>
+                <i class="fas fa-building input-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <label for="mobile"><i class="fas fa-mobile-alt"></i> Mobile Number</label>
+                <input type="tel" id="mobile" name="mobile" class="form-control" placeholder="Enter your mobile number" required>
+                <i class="fas fa-mobile-alt input-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Institutional Email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Enter your institutional email" required>
+                <i class="fas fa-envelope input-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <label for="address"><i class="fas fa-map-marker-alt"></i> Address</label>
+                <input type="text" id="address" name="address" class="form-control" placeholder="Enter your address" required>
+                <i class="fas fa-map-marker-alt input-icon"></i>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" id="registerBtn">
+                <i class="fas fa-user-plus"></i> Register Admin
+            </button>
+
+            <div class="registration-footer">
+                <a href="a_login.html" class="footer-link">
+                    <i class="fas fa-sign-in-alt"></i> Already have an account? Login
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const togglePassword = document.getElementById("togglePassword");
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const passwordMatchMessage = document.getElementById("passwordMatchMessage");
+
+        togglePassword.addEventListener("click", function () {
+          const type = password.getAttribute("type") === "password" ? "text" : "password";
+          password.setAttribute("type", type);
+          confirmPassword.setAttribute("type", type);
+          this.querySelector("i").classList.toggle("fa-eye");
+          this.querySelector("i").classList.toggle("fa-eye-slash");
+        });
+
+        function validatePassword() {
+          const passwordValue = password.value;
+          const passwordRules = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}$/;
+
+          if (!passwordRules.test(passwordValue)) {
+            passwordMatchMessage.textContent =
+              "Password must be at least 8 characters with 1 uppercase, 1 lowercase, and 1 special character!";
+            passwordMatchMessage.classList.remove("valid");
+            passwordMatchMessage.classList.add("invalid");
+          } else {
+            passwordMatchMessage.textContent = "";
+            passwordMatchMessage.classList.remove("invalid");
+            passwordMatchMessage.classList.add("valid");
+          }
+        }
+
+        function checkPasswordMatch() {
+          const passwordValue = password.value;
+          const confirmPasswordValue = confirmPassword.value;
+
+          if (confirmPasswordValue !== "") {
+            if (passwordValue === confirmPasswordValue) {
+              passwordMatchMessage.textContent = "Passwords match!";
+              passwordMatchMessage.classList.remove("invalid");
+              passwordMatchMessage.classList.add("valid");
+            } else {
+              passwordMatchMessage.textContent = "Passwords do not match!";
+              passwordMatchMessage.classList.remove("valid");
+              passwordMatchMessage.classList.add("invalid");
+            }
+          }
+        }
+
+        password.addEventListener("input", function () {
+          validatePassword();
+          checkPasswordMatch();
+        });
+
+        confirmPassword.addEventListener("input", checkPasswordMatch);
+      });
+    </script>
+</body>
+</html>

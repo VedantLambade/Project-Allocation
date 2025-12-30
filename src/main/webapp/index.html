@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Project Allocation System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="background"></div>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <form class="modal-container" onsubmit="return redirectBasedOnRole(event)">
+    <div class="modal">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i>
+      </div>
+      <h2>Welcome!</h2>
+      <p style="color: black;">Select your role to get started</p>
+
+      <div class="role-buttons">
+        <button type="submit" name="role" value="student" class="role-btn student" id="studentBtn">
+          <i class="fas fa-user-graduate"></i>
+          I'm a Student
+        </button>
+        <button type="submit" name="role" value="admin" class="role-btn admin" id="adminBtn">
+          <i class="fas fa-user-shield"></i>
+          I'm an Admin
+        </button>
+      </div>
+
+      <p class="footer-text">Online Project Allocation System</p>
+    </div>
+  </form>
+
+  <!-- ✅ JavaScript for Role-based Redirection -->
+  <script>
+    function redirectBasedOnRole(event) {
+      event.preventDefault(); // Stop the default form submission
+      
+      const clickedButton = event.submitter;
+
+      if (clickedButton.value === "student") {
+        window.location.href = "s_login.html";
+      } else if (clickedButton.value === "admin") {
+        window.location.href = "a_login.html";
+      }
+
+      return false;
+    }
+  </script>
+</body>
+</html>

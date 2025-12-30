@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Topic</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="a_addTopic.css">
+</head>
+<body>
+
+  <div class="form-container">
+    <form class="topic-form" action="AddTopicServlet" method="post">
+      <div class="form-header">
+        <div class="icon">
+          <i class="fas fa-book-open"></i>
+        </div>
+        <h2>Add New Topic</h2>
+      </div>
+
+      <div class="form-group">
+        <label for="semester">
+          <i class="fas fa-calendar-alt"></i> Select Semester:
+        </label>
+        <i class="fas fa-list input-icon"></i>
+        <select name="semester" id="semester" required>
+          <option value="" disabled selected>Select semester</option>
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+          <option value="3">Semester 3</option>
+          <option value="4">Semester 4</option>
+          <option value="5">Semester 5</option>
+          <option value="6">Semester 6</option>
+          <option value="7">Semester 7</option>
+          <option value="8">Semester 8</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="branch">
+          <i class="fas fa-university"></i> Select Branch:
+        </label>
+        <i class="fas fa-building input-icon"></i>
+        <select name="branch" id="branch" required onchange="updateSubtopics()">
+          <option value="" disabled selected>Select department</option>
+          <option value="Computer Engineering">Computer Engineering</option>
+          <option value="Electrical Engineering">Electrical Engineering</option>
+          <option value="Mechanical Engineering">Mechanical Engineering</option>
+          <option value="Civil Engineering">Civil Engineering</option>
+          <option value="Electronics Engineering">Electronics Engineering</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="sub_topic">
+          <i class="fas fa-tags"></i> Select Subtopic:
+        </label>
+        <i class="fas fa-tag input-icon"></i>
+        <select name="sub_topic" id="sub_topic" required>
+          <option value="" disabled selected>Select sub-topic</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="topic_name">
+          <i class="fas fa-heading"></i> Topic Name:
+        </label>
+        <i class="fas fa-pen input-icon"></i>
+        <input type="text" name="topic_name" id="topic_name" placeholder="e.g., Java MCQ Set 1" required>
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-plus-circle"></i> Add Topic
+        </button>
+        <button type="button" class="back-btn" onclick="window.history.back()">
+          <i class="fas fa-arrow-left"></i> Back
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const subtopics = {
+      "Computer Engineering": ["Java", "Machine Learning", "Python", "Database", "Full Stack"],
+      "Electrical Engineering": ["Circuit Theory", "Power Systems", "Digital Logic", "Control Systems", "Machines"],
+      "Mechanical Engineering": ["Thermodynamics", "Fluid Mechanics", "Design", "CAD/CAM", "Manufacturing"],
+      "Civil Engineering": ["Surveying", "Structures", "Water Resources", "Geotech", "Construction"],
+      "Electronics Engineering": ["Signals", "Embedded Systems", "Microprocessors", "VLSI", "Analog Electronics"]
+    };
+
+    function updateSubtopics() {
+      const branchSelect = document.getElementById("branch");
+      const subTopicSelect = document.getElementById("sub_topic");
+      const branch = branchSelect.value;
+
+      subTopicSelect.innerHTML = '<option value="" disabled selected>Select sub-topic</option>';
+
+      if (subtopics[branch]) {
+        subtopics[branch].forEach(sub => {
+          const option = document.createElement("option");
+          option.value = sub;
+          option.textContent = sub;
+          subTopicSelect.appendChild(option);
+        });
+      }
+    }
+  </script>
+
+</body>
+</html>

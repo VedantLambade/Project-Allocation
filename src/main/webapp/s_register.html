@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="s_register.css" />
+  </head>
+  <body>
+    <div class="registration-container">
+      <form
+        class="registration-form"
+        id="registrationForm"
+        action="RegisterStudentServlet"
+        method="post"
+      >
+        <div class="registration-header">
+          <div class="logo">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+          <h1>Student Registration</h1>
+          <p>Create your account to get started</p>
+        </div>
+
+        <div class="form-group">
+          <label for="name"><i class="fas fa-user"></i> Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            required
+          />
+          <i class="fas fa-user input-icon"></i>
+        </div>
+
+        <div class="form-group">
+          <label for="username"><i class="fas fa-at"></i> Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Choose a username"
+            required
+          />
+          <i class="fas fa-at input-icon"></i>
+        </div>
+
+        <div class="form-group">
+          <label for="password"><i class="fas fa-lock"></i> Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            required
+          />
+          <i class="fas fa-lock input-icon"></i>
+          <button type="button" class="toggle-password" id="togglePassword">
+            <i class="far fa-eye"></i>
+          </button>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword"
+            ><i class="fas fa-lock"></i> Confirm Password</label
+          >
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Confirm your password"
+            required
+          />
+          <i class="fas fa-lock input-icon"></i>
+          <div id="passwordMatchMessage" class="password-match"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="semester"
+            ><i class="fas fa-calendar-alt"></i> Semester</label
+          >
+          <select id="semester" name="semester" required>
+            <option value="" disabled selected>Select semester</option>
+            <option value="1">1st Semester</option>
+            <option value="2">2nd Semester</option>
+            <option value="3">3rd Semester</option>
+            <option value="4">4th Semester</option>
+            <option value="5">5th Semester</option>
+            <option value="6">6th Semester</option>
+            <option value="7">7th Semester</option>
+            <option value="8">8th Semester</option>
+          </select>
+          <i class="fas fa-calendar-alt input-icon"></i>
+        </div>
+
+        <div class="form-group">
+          <label for="year"
+            ><i class="fas fa-calendar"></i> Academic Year</label
+          >
+          <select id="year" name="year" required>
+            <option value="" disabled selected>Select academic year</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+          </select>
+          <i class="fas fa-calendar input-icon"></i>
+        </div>
+
+        <div class="form-group">
+          <label for="department"
+            ><i class="fas fa-building"></i> Department</label
+          >
+          <select id="department" name="department" required>
+            <option value="" disabled selected>Select department</option>
+            <option value="Computer Engineering">Computer Engineering</option>
+            <option value="Electrical Engineering">
+              Electrical Engineering
+            </option>
+            <option value="Mechanical Engineering">
+              Mechanical Engineering
+            </option>
+            <option value="Civil Engineering">Civil Engineering</option>
+            <option value="Electronics Engineering">
+              Electronics Engineering
+            </option>
+          </select>
+          <i class="fas fa-building input-icon"></i>
+        </div>
+
+        <div class="form-group">
+          <label for="mobile"
+            ><i class="fas fa-mobile-alt"></i> Mobile Number</label
+          >
+          <input
+            type="tel"
+            id="mobile"
+            name="mobile"
+            placeholder="Enter your mobile number"
+            required
+          />
+          <i class="fas fa-mobile-alt input-icon"></i>
+        </div>
+
+        <div class="form-group">
+          <label for="email"
+            ><i class="fas fa-envelope"></i> College Email</label
+          >
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your college email"
+            required
+          />
+          <i class="fas fa-envelope input-icon"></i>
+        </div>
+
+        <div class="form-group">
+          <label for="address"
+            ><i class="fas fa-map-marker-alt"></i> Address</label
+          >
+          <input
+            type="text"
+            id="address"
+            name="address"
+            placeholder="Enter your address"
+            required
+          />
+          <i class="fas fa-map-marker-alt input-icon"></i>
+        </div>
+
+        <button type="submit" class="register-btn" id="registerBtn">
+          <i class="fas fa-user-plus"></i> Register
+        </button>
+
+        <div class="registration-footer">
+          <a href="s_login.html" class="footer-link">
+            <i class="fas fa-sign-in-alt"></i> Already have an account? Login
+          </a>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const togglePassword = document.getElementById("togglePassword");
+        const password = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const passwordMatchMessage = document.getElementById(
+          "passwordMatchMessage"
+        );
+
+        // Toggle visibility
+        togglePassword.addEventListener("click", function () {
+          const type =
+            password.getAttribute("type") === "password" ? "text" : "password";
+          password.setAttribute("type", type);
+          confirmPassword.setAttribute("type", type);
+          this.querySelector("i").classList.toggle("fa-eye");
+          this.querySelector("i").classList.toggle("fa-eye-slash");
+        });
+
+        // Validate password strength
+        function validatePassword() {
+          const passwordValue = password.value;
+          const passwordRules = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[\W_]).{8,}$/;
+
+          if (!passwordRules.test(passwordValue)) {
+            passwordMatchMessage.textContent =
+              "Password must be at least 8 characters with 1 uppercase, 1 lowercase, and 1 special character!";
+            passwordMatchMessage.classList.remove("valid");
+            passwordMatchMessage.classList.add("invalid");
+          } else {
+            passwordMatchMessage.textContent = "";
+            passwordMatchMessage.classList.remove("invalid");
+            passwordMatchMessage.classList.add("valid");
+          }
+        }
+
+        // Validate password match
+        function checkPasswordMatch() {
+          const passwordValue = password.value;
+          const confirmPasswordValue = confirmPassword.value;
+
+          if (confirmPasswordValue !== "") {
+            if (passwordValue === confirmPasswordValue) {
+              passwordMatchMessage.textContent = "Passwords match!";
+              passwordMatchMessage.classList.remove("invalid");
+              passwordMatchMessage.classList.add("valid");
+            } else {
+              passwordMatchMessage.textContent = "Passwords do not match!";
+              passwordMatchMessage.classList.remove("valid");
+              passwordMatchMessage.classList.add("invalid");
+            }
+          }
+        }
+
+        // Event bindings
+        password.addEventListener("input", function () {
+          validatePassword();
+          checkPasswordMatch();
+        });
+
+        confirmPassword.addEventListener("input", checkPasswordMatch);
+      });
+    </script>
+  </body>
+</html>
